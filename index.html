@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《三國志GO》圖文攻略 — v1.0.12 APK 實證版</title>
+  <style>
+    :root {
+      --bg: #16110e;
+      --bg-soft: #211914;
+      --card: #281f18;
+      --card-2: #31261e;
+      --border: #4d3b2b;
+      --gold: #f0b95b;
+      --gold-soft: #ffd98a;
+      --amber: #d97a36;
+      --green: #58c27d;
+      --red: #e5534b;
+      --blue: #5ea0f2;
+      --purple: #b584f7;
+      --text: #f5ede1;
+      --muted: #b9a794;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(240, 185, 91, 0.08), transparent 36%),
+        radial-gradient(circle at bottom left, rgba(217, 122, 54, 0.07), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a { color: var(--gold-soft); }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 2px solid var(--border);
+      background: #1a120d;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      image-rendering: pixelated;
+      opacity: 0.42;
+      filter: saturate(1.1) contrast(1.05);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(22, 17, 14, 0.45) 0%, rgba(22, 17, 14, 0.88) 78%, var(--bg) 100%);
+    }
+    .hero-inner {
+      position: relative;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 64px 20px 44px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: rgba(240, 185, 91, 0.16);
+      border: 1px solid rgba(240, 185, 91, 0.45);
+      color: var(--gold-soft);
+    }
+    .badge.green { background: rgba(88, 194, 125, 0.16); border-color: rgba(88, 194, 125, 0.45); color: #8de6ac; }
+    .badge.red { background: rgba(229, 83, 75, 0.16); border-color: rgba(229, 83, 75, 0.45); color: #ff9c97; }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 46px);
+      font-weight: 900;
+      line-height: 1.2;
+      color: #fff6e6;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+      margin-bottom: 12px;
+    }
+    .hero p.subtitle {
+      max-width: 720px;
+      color: #e4d5c3;
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      max-width: 760px;
+    }
+    .stat-box {
+      background: rgba(40, 31, 24, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      backdrop-filter: blur(6px);
+    }
+    .stat-box .num {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+    .stat-box .lbl {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Sticky Nav */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(22, 17, 14, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav a {
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+    .nav a:hover {
+      background: var(--gold);
+      color: #1f140a;
+      border-color: var(--gold);
+    }
+
+    /* Container & Sections */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+    section h2 {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--gold-soft);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    section h2::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 24px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--gold), var(--amber));
+    }
+    .sec-desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    /* Alert / Note */
+    .callout {
+      background: linear-gradient(135deg, rgba(240, 185, 91, 0.12), rgba(217, 122, 54, 0.08));
+      border: 1px solid rgba(240, 185, 91, 0.42);
+      border-left: 5px solid var(--gold);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: #f6e7cf;
+    }
+    .callout.danger {
+      background: linear-gradient(135deg, rgba(229, 83, 75, 0.12), rgba(140, 35, 30, 0.08));
+      border-color: rgba(229, 83, 75, 0.42);
+      border-left-color: var(--red);
+    }
+
+    /* 7-Step Progression Cards */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 15px;
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      color: #1f140a;
+    }
+    .step-card h3 {
+      font-size: 17px;
+      color: #fff3dd;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .step-card .code-tag {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11px;
+      color: var(--gold);
+      background: rgba(240, 185, 91, 0.1);
+      border: 1px solid rgba(240, 185, 91, 0.25);
+      border-radius: 6px;
+      padding: 2px 7px;
+      align-self: flex-start;
+    }
+    .step-card p, .step-card li {
+      font-size: 14px;
+      color: #dfd1c0;
+    }
+    .step-card ul { padding-left: 18px; }
+
+    /* Annotated Screenshot Gallery */
+    .gallery-item {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .gallery-item.reverse { grid-template-columns: 1fr 300px; }
+    .gallery-item.reverse .shot-wrap { order: 2; }
+    .shot-wrap {
+      background: #120d0a;
+      border-radius: 14px;
+      padding: 8px;
+      border: 1px solid #5e4733;
+      text-align: center;
+    }
+    .shot-wrap img {
+      width: 100%;
+      max-width: 280px;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+    }
+    .shot-wrap .cap {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .gallery-text h3 {
+      font-size: 20px;
+      color: var(--gold-soft);
+      margin-bottom: 10px;
+    }
+    .gallery-text ul {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14.5px;
+      color: #ebdfd0;
+    }
+    .pill-inline {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 6px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .pill-inline.do { background: rgba(88, 194, 125, 0.22); color: #8de6ac; border: 1px solid rgba(88, 194, 125, 0.5); }
+    .pill-inline.skip { background: rgba(229, 83, 75, 0.22); color: #ffaba6; border: 1px solid rgba(229, 83, 75, 0.5); }
+    .pill-inline.save { background: rgba(94, 160, 242, 0.22); color: #a8d0ff; border: 1px solid rgba(94, 160, 242, 0.5); }
+
+    /* Interactive Checklist */
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .check-item:hover { border-color: var(--gold); }
+    .check-item.done {
+      background: rgba(88, 194, 125, 0.1);
+      border-color: rgba(88, 194, 125, 0.45);
+    }
+    .check-item input {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--green);
+      flex-shrink: 0;
+    }
+    .check-item strong { display: block; font-size: 14.5px; color: #fff3dd; }
+    .check-item span { display: block; font-size: 13px; color: var(--muted); }
+    .check-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .btn-reset {
+      background: var(--card-2);
+      color: var(--gold-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-reset:hover { background: var(--gold); color: #1f140a; }
+
+    /* Dungeons & Events Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .mini-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .mini-card h4 {
+      color: var(--gold-soft);
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+    .mini-card .meta {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .mini-card p { font-size: 13.5px; color: #e2d3c0; }
+
+    /* RedDot Comparison */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .compare-card {
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+    .compare-card.good { border-top: 4px solid var(--green); }
+    .compare-card.ad { border-top: 4px solid var(--red); }
+    .compare-card h3 { font-size: 18px; margin-bottom: 10px; }
+    .compare-card.good h3 { color: #8de6ac; }
+    .compare-card.ad h3 { color: #ff9c97; }
+    .compare-card ul { padding-left: 18px; font-size: 14px; color: #e5d8c7; display: flex; flex-direction: column; gap: 6px; }
+
+    /* APK Technical Table */
+    .tech-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .tech-table th, .tech-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #3c2e22;
+      text-align: left;
+      vertical-align: top;
+    }
+    .tech-table th {
+      background: var(--card-2);
+      color: var(--gold-soft);
+      font-weight: 800;
+      width: 24%;
+    }
+    .tech-table tr:last-child th, .tech-table tr:last-child td { border-bottom: none; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px 44px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      background: #120d0a;
+    }
+
+    @media (max-width: 760px) {
+      .gallery-item, .gallery-item.reverse {
+        grid-template-columns: 1fr;
+      }
+      .gallery-item.reverse .shot-wrap { order: 0; }
+      .hero-inner { padding: 44px 18px 34px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <img class="hero-bg" src="assets/hero_wide.png" alt="三國志GO 像素風格橫幅" />
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <div class="badge-row">
+        <span class="badge">⚔️ 《三國志GO》圖文攻略</span>
+        <span class="badge green">✓ v1.0.12 APK 實證結構</span>
+        <span class="badge red">● 含 adRedDot 紅點避坑</span>
+      </div>
+      <h1>《三國志GO》<br />完全攻略與系統圖解</h1>
+      <p class="subtitle">
+        直接依據 <code>com.highbrow.games.tkr</code>（v1.0.12）未加密 IL2CPP metadata（302 張遊戲資料表）與實機截圖整理，不瞎猜機率數字，幫你把每一分資源都花在真正會放大戰力的乘區上。
+      </p>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="num">302</div><div class="lbl">核心遊戲資料表</div></div>
+        <div class="stat-box"><div class="num">17 張</div><div class="lbl">實機圖文特寫</div></div>
+        <div class="stat-box"><div class="num">9 種</div><div class="lbl">常駐／輪替副本</div></div>
+        <div class="stat-box"><div class="num">7 國</div><div class="lbl">支援語系 (zh-TW)</div></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-wrap">
+    <div class="nav">
+      <a href="#roadmap">🚀 7 步成長路線</a>
+      <a href="#screenshots">📸 實機圖文解析</a>
+      <a href="#reddot">🔴 紅點分辨秘訣</a>
+      <a href="#daily">✅ 每日必做清單</a>
+      <a href="#territory">🏯 領地建築圖鑑</a>
+      <a href="#dungeons">🏰 副本與軍團討伐</a>
+      <a href="#events">🎁 活動輪替</a>
+      <a href="#tech">🔍 APK 架構總覽</a>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <div class="callout">
+      <strong>資料真實性說明：</strong>本攻略的所有系統名稱、解鎖關係、研究分支與活動結構，皆驗證自本機 APK <code>global-metadata.dat</code>（Unity 6 / IL2CPP v39）。具體抽卡機率與倍率數值表由 <strong>BACKND 雲端後端</strong> 動態下發，故本文<strong>絕不編造未驗證的百分比數字</strong>。
+    </div>
+
+    <!-- Section 1: Roadmap -->
+    <section id="roadmap">
+      <h2>核心成長路線：7 條獨立戰力乘區</h2>
+      <p class="sec-desc">從資料表架構來看，前期推關與後期衝榜的關鍵是「均勻拉高獨立乘區」，而不是把資源砸死在同一個地方。</p>
+      <div class="steps">
+        <div class="step-card">
+          <h3><span class="step-num">1</span>主線引導任務</h3>
+          <span class="code-tag">GuideMissionTable / ContentOpenTable</span>
+          <p>幾乎所有系統（裝備召喚、領地、副本、派遣、軍團）都綁定引導任務解鎖。前期跟著右上角引導一路領銀錠、召喚券與鐵砧錘最快。</p>
+        </div>
+        <div class="step-card">
+          <h3><span class="step-num">2</span>武將召喚＋升星</h3>
+          <span class="code-tag">PlayerUnitOwnedEffectTable</span>
+          <p><strong>所有武將都有「持有加成」</strong>（沒上陣也永久生效，例如兵器生產力加成）。免費武將券拿到就批次抽，能「批次晉升」直接升！</p>
+        </div>
+        <div class="step-card">
+          <h3><span class="step-num">3</span>宥真雙裝備</h3>
+          <span class="code-tag">PulseGunTable / JetpackTable</span>
+          <p>主角專屬的「脈衝槍」與「噴氣背包」各有獨立召喚等級與 <strong>500 抽里程碑</strong>。免費券直接抽乾，銀錠保留給 UP 池或高 CP 值活動。</p>
+        </div>
+        <div class="step-card">
+          <h3><span class="step-num">4</span>內功與精通強化</h3>
+          <span class="code-tag">GoldReinforce / MasteryReinforce</span>
+          <p>銅錢隨關卡推進呈指數成長，不需要囤積；進入強化頁面看到能「一鍵強化」就點下去。</p>
+        </div>
+        <div class="step-card">
+          <h3><span class="step-num">5</span>兵法院研究</h3>
+          <span class="code-tag">MilitaryAcademyContentsTable</span>
+          <ul>
+            <li>保持研究槽常駐運轉，不要空著</li>
+            <li>優先點：<strong>內政／訓練研究時間縮短</strong></li>
+            <li>其次：資源產量（銅錢／兵器生產）</li>
+          </ul>
+        </div>
+        <div class="step-card">
+          <h3><span class="step-num">6</span>菁英裝備＋精煉</h3>
+          <span class="code-tag">EliteEquipment*Table</span>
+          <p>前期直接按「自動裝備」即可；中後期解鎖主副詞條（MainOption / SubOption）與精煉（Refine）後再開始挑詞條與分解。</p>
+        </div>
+        <div class="step-card">
+          <h3><span class="step-num">7</span>紋章／資質／修養／神獸</h3>
+          <span class="code-tag">Emblem / Aptitude / Cultivation / DivineBeast</span>
+          <p>後期核心乘區。<strong>前期切忌亂花資源重骰低階資質與修養</strong>，等階級（Grade / Level）拉高後再洗屬性最划算。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Real Screenshot Gallery -->
+    <section id="screenshots">
+      <h2>實機畫面圖文解析</h2>
+      <p class="sec-desc">直接用遊戲內實機截圖標註每個介面的操作重點，一眼看懂哪些要點、哪些可以留著。</p>
+
+      <article class="gallery-item">
+        <div class="shot-wrap">
+          <img src="assets/main_battle.png" alt="主畫面實機戰鬥與鐵砧合成" />
+          <div class="cap">實機圖 1：主畫面、引導任務與鐵砧合成</div>
+        </div>
+        <div class="gallery-text">
+          <h3>主畫面：資源流轉中心</h3>
+          <ul>
+            <li><span class="pill-inline do">必點</span><strong>右側引導任務（如 <code>引導.57</code>）</strong>：完成就立刻領銀錠與召喚券，不要卡著。</li>
+            <li><span class="pill-inline do">必點</span><strong>左上頭像／簽到禮盒</strong>：有免費紅點就順手領掉；左側帶時鐘的免費加速也可留意。</li>
+            <li><span class="pill-inline do">必點</span><strong>下方鐵砧合成</strong>：武器一直自動鍛造升級（Lv.18 / Lv.10），看到綠色 <code>New</code> 浮動提示可點開確認新解鎖內容。</li>
+            <li><span class="pill-inline skip">略過</span><strong>左側廣告影片圖示</strong>：帶紅點只是提醒可看廣告拿獎勵，不想看廣告直接忽略。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="gallery-item reverse">
+        <div class="shot-wrap">
+          <img src="assets/heroes_formation.png" alt="武將編隊與批次晉升畫面" />
+          <div class="cap">實機圖 2：武將編隊、氣上限與批次晉升</div>
+        </div>
+        <div class="gallery-text">
+          <h3>武將頁：持有加成＋陣容配置</h3>
+          <ul>
+            <li><span class="pill-inline do">必點</span><strong>「批次晉升」按鈕</strong>：只要碎片夠就能一口氣全部升星，直接拉高整體戰力與永久持有加成。</li>
+            <li><span class="pill-inline do">重點</span><strong>注意「持有效果總和」</strong>：圖中光是前期就已疊到 <code>兵器生產力 +4.85</code>，這也是為什麼所有低星卡也要升星。</li>
+            <li><span class="pill-inline save">技巧</span><strong>留意「氣（Cost）」條（如 <code>15/16</code>）</strong>：前期人數比單卡星級更重要，盡量把陣容格子填滿、前排坦住、後排放輔助／法師。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="gallery-item">
+        <div class="shot-wrap">
+          <img src="assets/summon_banner.png" alt="武將召喚畫面與 500 抽里程碑" />
+          <div class="cap">實機圖 3：武將召喚池、略過演出與里程碑條</div>
+        </div>
+        <div class="gallery-text">
+          <h3>召喚頁：券直接抽、銀錠要省</h3>
+          <ul>
+            <li><span class="pill-inline do">必勾</span><strong>「略過演出」</strong>：批次抽卡時省下大量動畫時間。</li>
+            <li><span class="pill-inline do">必點</span><strong>用免費「召喚券」批次抽</strong>：快速累積 <code>460/500</code> 這條召喚等級進度條，領額外里程碑券與提升召喚等級。</li>
+            <li><span class="pill-inline save">保留</span><strong>銀錠（圖中 <code>55,500</code>）別亂砸普池</strong>：APK 證實存在 <code>GeneralSummonPickupMilestoneTable</code>（限定 UP 保底）、<code>SelectPickupTable</code>（自選 UP）與 <code>ShopBlackMarketTable</code>（黑市），留給關鍵池收益最高！</li>
+          </ul>
+        </div>
+      </article>
+
+      <h3 style="color: var(--gold-soft); font-size: 19px; margin: 26px 0 12px;">🔍 介面關鍵區域特寫</h3>
+      <div class="grid-3">
+        <div class="mini-card" style="padding:12px">
+          <img src="assets/crop_battle.png" alt="主線戰鬥場景" style="width:100%;border-radius:10px;margin-bottom:8px;border:1px solid #4d3b2b" />
+          <h4>主線推關與技能</h4>
+          <p>隊伍自動推關產出銅錢與經驗；前排坦住、後排補師／輸出可大幅提高通關效率。</p>
+        </div>
+        <div class="mini-card" style="padding:12px">
+          <img src="assets/crop_quest.png" alt="引導任務獎勵區" style="width:100%;border-radius:10px;margin-bottom:8px;border:1px solid #4d3b2b" />
+          <h4>引導任務必領</h4>
+          <p>出現紅點直接點右側任務盒領 200 銀錠與大量抽卡券，並同步解鎖新系統。</p>
+        </div>
+        <div class="mini-card" style="padding:12px">
+          <img src="assets/crop_anvil.png" alt="鐵砧武器合成區" style="width:100%;border-radius:10px;margin-bottom:8px;border:1px solid #4d3b2b" />
+          <h4>鐵砧武器鍛造</h4>
+          <p>自動打造並合併武器（Lv.18 / Lv.10）；兵法院研究「兵器生產」可直接加速。</p>
+        </div>
+        <div class="mini-card" style="padding:12px">
+          <img src="assets/crop_formation.png" alt="武將站位與氣條" style="width:100%;border-radius:10px;margin-bottom:8px;border:1px solid #4d3b2b" />
+          <h4>站位與「氣」上限</h4>
+          <p>優先補滿隊伍人數（如 <code>15/16</code>），比單張高 Cost 卡更能撐住早期關卡。</p>
+        </div>
+        <div class="mini-card" style="padding:12px">
+          <img src="assets/crop_owned_bonus.png" alt="批次晉升與持有效果總和" style="width:100%;border-radius:10px;margin-bottom:8px;border:1px solid #4d3b2b" />
+          <h4>持有效果總和</h4>
+          <p>沒上陣的低星卡也能疊永久加成（圖中已達 <code>+4.85</code>），有碎片就按批次晉升。</p>
+        </div>
+        <div class="mini-card" style="padding:12px">
+          <img src="assets/crop_milestone.png" alt="召喚等級進度條" style="width:100%;border-radius:10px;margin-bottom:8px;border:1px solid #4d3b2b" />
+          <h4>500 抽里程碑</h4>
+          <p>免費券拿滿就批次抽，跨過 500 抽直接領額外召喚券並拉高整體出率等級。</p>
+        </div>
+        <div class="mini-card" style="padding:12px">
+          <img src="assets/crop_pickup.png" alt="限定 UP 召喚池切換" style="width:100%;border-radius:10px;margin-bottom:8px;border:1px solid #4d3b2b" />
+          <h4>限定 UP 池切換</h4>
+          <p>銀錠建議留給右下方的限時機率提升池（如華佗池）或自選 UP 池里程碑。</p>
+        </div>
+        <div class="mini-card" style="padding:12px">
+          <img src="assets/summon_scene.png" alt="櫻花樹武將召喚插圖" style="width:100%;border-radius:10px;margin-bottom:8px;border:1px solid #4d3b2b" />
+          <h4>全角色圖鑑收藏</h4>
+          <p>開圖鑑就能領持有效果，長線培養陣容深度也對軍團討伐輪替至關重要。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2.5: Territory Map & Buildings -->
+    <section id="territory">
+      <h2>領地建築圖鑑</h2>
+      <p class="sec-desc">領地是中後期最重要的資源生產與系統入口，隨著引導任務推進會陸續解鎖 6 大建築：</p>
+      <article class="gallery-item">
+        <div class="shot-wrap">
+          <img src="assets/territory_map.png" alt="三國志GO 領地全圖" />
+          <div class="cap">實機圖 4：領地全景（兵法院＋作戰已解鎖）</div>
+        </div>
+        <div class="gallery-text">
+          <h3>領地 6 大建築功能</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px">
+            <div class="mini-card" style="padding:10px">
+              <img src="assets/crop_academy.png" alt="兵法院" style="width:100%;border-radius:8px;margin-bottom:6px;border:1px solid #4d3b2b" />
+              <h4>兵法院（必點）</h4>
+              <p>內政／訓練／後勤／性向 4 大研究，優先點縮短研究時間。</p>
+            </div>
+            <div class="mini-card" style="padding:10px">
+              <img src="assets/crop_battle_hall.png" alt="作戰" style="width:100%;border-radius:8px;margin-bottom:6px;border:1px solid #4d3b2b" />
+              <h4>作戰（已解鎖）</h4>
+              <p>各種副本與討伐戰入口，解鎖後每天記得清空挑戰次數。</p>
+            </div>
+            <div class="mini-card" style="padding:10px">
+              <img src="assets/crop_guild.png" alt="軍團" style="width:100%;border-radius:8px;margin-bottom:6px;border:1px solid #4d3b2b" />
+              <h4>軍團</h4>
+              <p>加入活躍軍團解鎖每日／每週軍團任務與每週陣營輪替討伐。</p>
+            </div>
+            <div class="mini-card" style="padding:10px">
+              <img src="assets/crop_dispatch.png" alt="派遣" style="width:100%;border-radius:8px;margin-bottom:6px;border:1px solid #4d3b2b" />
+              <h4>派遣</h4>
+              <p>派閒置武將出去掛機領獎，湊條件可吃倍率加成。</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 3: RedDot Decoder -->
+    <section id="reddot">
+      <h2>紅點分辨秘訣：為什麼商店紅點清不完？</h2>
+      <p class="sec-desc">在 APK 的 <code>global-metadata.dat</code> 中我們找到 <strong>39 個 <code>RedDot*</code> 識別字</strong>，核心原因一目了然：</p>
+      <div class="compare-grid">
+        <div class="compare-card good">
+          <h3>✓ 真正該清的「有效紅點」</h3>
+          <ul>
+            <li><strong>引導任務／每日與每週任務</strong>：純免費資源與銀錠</li>
+            <li><strong>武將「批次晉升」</strong>：碎片滿了就升星疊持有加成</li>
+            <li><strong>強化／武裝「自動裝備」</strong>：直接提升戰力</li>
+            <li><strong>兵法院研究</strong>：有空槽就啟動研究（別讓計時停下來）</li>
+            <li><strong>免費召喚券</strong>：武將／脈衝槍／噴氣背包券直接抽</li>
+            <li><strong>特權頁「每日禮物」下方</strong>：純免費領 <code>500</code> 銀錠</li>
+          </ul>
+        </div>
+        <div class="compare-card ad">
+          <h3>✕ 可直接忽略的「假紅點 (<code>adRedDot</code>)」</h3>
+          <ul>
+            <li><strong>商店 → 每日／每週／每月</strong>：頂端紅點全綁定「觀看廣告」</li>
+            <li><strong>商店 → 兌換所</strong>：霸王決戰兌換所頂端「每週廣告獎勵」</li>
+            <li><strong>特權頁上方</strong>：<code>1,000</code> 銀錠是「每日特別禮物（看廣告）」</li>
+            <li><strong>原理</strong>：<code>RedDotManager</code> 把廣告獎勵與一般可領獎勵統一渲染成紅點；不看廣告的話，這幾顆紅點<strong>不會消失</strong>。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Interactive Checklist -->
+    <section id="daily">
+      <div class="check-header">
+        <div>
+          <h2>每日／每週必做清單</h2>
+          <p class="sec-desc" style="margin-bottom:0">可直接在網頁上打勾追蹤（進度會自動記在你的瀏覽器 <code>localStorage</code>）。</p>
+        </div>
+        <button class="btn-reset" type="button" id="resetChecks">重置勾選</button>
+      </div>
+      <div class="checklist" id="checklist">
+        <label class="check-item"><input type="checkbox" data-k="d1" /><div><strong>領取簽到獎勵</strong><span>7 日／30 日／賽季簽到（免廣告）</span></div></label>
+        <label class="check-item"><input type="checkbox" data-k="d2" /><div><strong>特權頁領免費每日禮物</strong><span>左右切到禮盒頁，領下方免費 500 銀錠</span></div></label>
+        <label class="check-item"><input type="checkbox" data-k="d3" /><div><strong>檢查兵法院研究槽</strong><span>保持運轉，優先點研究時間縮短</span></div></label>
+        <label class="check-item"><input type="checkbox" data-k="d4" /><div><strong>武將批次晉升＋裝備自動裝備</strong><span>清掉碎片升星與新裝備戰力</span></div></label>
+        <label class="check-item"><input type="checkbox" data-k="d5" /><div><strong>清空每日／每週任務進度條</strong><span>領滿活躍度寶箱（DailyMissionGauge）</span></div></label>
+        <label class="check-item"><input type="checkbox" data-k="d6" /><div><strong>打完每日副本與離線時間巡邏</strong><span>突破／運鏢／軍糧／遺跡／木牛流馬</span></div></label>
+        <label class="check-item"><input type="checkbox" data-k="d7" /><div><strong>確認領地派遣槽位全滿</strong><span>盡量湊派遣條件拿倍率加成</span></div></label>
+        <label class="check-item"><input type="checkbox" data-k="d8" /><div><strong>參與軍團每日／每週任務與討伐</strong><span>注意當週陣營與性向輪替 Buff</span></div></label>
+      </div>
+    </section>
+
+    <!-- Section 5: Dungeons & Raids -->
+    <section id="dungeons">
+      <h2>副本與軍團討伐總覽</h2>
+      <p class="sec-desc">依據 <code>Dungeon*Table</code> 與 <code>GuildRaid*Table</code> 整理，所有常駐與輪替挑戰一覽：</p>
+      <div class="grid-3">
+        <div class="mini-card"><h4>突破戰</h4><span class="meta">DungeonBreakthroughTable</span><p>推進階層取得突破材料，前期戰力起來就盡量往上衝層數。</p></div>
+        <div class="mini-card"><h4>運鏢護送</h4><span class="meta">DungeonCarriageEscortTable</span><p>護送馬車主題關卡，穩定產出成長資源。</p></div>
+        <div class="mini-card"><h4>武神試煉</h4><span class="meta">DungeonMusin / TrialTable</span><p>挑戰型試煉副本，驗證隊伍爆發與續航能力。</p></div>
+        <div class="mini-card"><h4>軍糧副本</h4><span class="meta">DungeonRationTable</span><p>強化軍糧系統（RationReinforce）的專用材料來源。</p></div>
+        <div class="mini-card"><h4>遺跡探索</h4><span class="meta">DungeonRuins / Schedule</span><p>依排程開放的爬層副本，每層都有通關獎勵。</p></div>
+        <div class="mini-card"><h4>封印／玉璽副本</h4><span class="meta">DungeonSealTable</span><p>後期養成與解鎖類素材副本。</p></div>
+        <div class="mini-card"><h4>木牛流馬討伐</h4><span class="meta">DungeonWoodOxRaidTable</span><p>專門刷取大量資源的討伐戰。</p></div>
+        <div class="mini-card"><h4>衝突波次戰</h4><span class="meta">ClashWaveRewardTable</span><p>含首通與波次獎勵，建議每次戰力大漲就回來補進度。</p></div>
+        <div class="mini-card"><h4>軍團討伐 (重點)</h4><span class="meta">GuildRaidCampWeek / TendencyWeek</span><p><strong>每週輪替「陣營 Buff」與「性向加成」</strong>，後期別只練一組國家隊！</p></div>
+      </div>
+    </section>
+
+    <!-- Section 6: Events -->
+    <section id="events">
+      <h2>常見輪替活動與特殊任務</h2>
+      <p class="sec-desc">從 <code>link.xml</code> 與資料表中辨識出的活動類型，通常會伴隨限定兌換商店與階段任務：</p>
+      <div class="grid-3">
+        <div class="mini-card"><h4>賓果活動</h4><span class="meta">BingoEvent / BingoProbPanel</span><p>完成活動任務連線拿階段獎勵。</p></div>
+        <div class="mini-card"><h4>轉蛋／扭蛋活動</h4><span class="meta">CapsuleEvent / CapsuleProbPanel</span><p>活動專屬獎池，常含稀有裝備或造型。</p></div>
+        <div class="mini-card"><h4>大富翁／棋盤活動</h4><span class="meta">MarbleEvent / BoardEventTable</span><p>包含骰子棋盤、簽到、任務、通行證與專屬兌換商店。</p></div>
+        <div class="mini-card"><h4>鑑定／鑑賞活動</h4><span class="meta">AppraisalEventPopup</span><p>限時鑑賞挑戰與專屬卡組面板。</p></div>
+        <div class="mini-card"><h4>鍛造活動</h4><span class="meta">ForgeEvent / ForgeMileage</span><p>累積鍛造里程碑領額外獎勵。</p></div>
+        <div class="mini-card"><h4>三顧茅廬 &amp; 特殊任務</h4><span class="meta">Samgocho / ChosunRescue / HiddenRelic</span><p>另有「朝鮮救援」、「隱藏遺物」與「封印寶箱」系列任務。</p></div>
+      </div>
+    </section>
+
+    <!-- Section 7: APK Tech Summary -->
+    <section id="tech">
+      <h2>APK 技術架構總覽（附錄）</h2>
+      <p class="sec-desc">整理自 <code>com.highbrow.games.tkr</code> 本機 Split APK 靜態分析結果。</p>
+      <table class="tech-table">
+        <tr><th>套件 / 版本</th><td><code>com.highbrow.games.tkr</code> ｜ <code>v1.0.12</code>（<code>versionCode=43</code>，<code>minSdk=32</code>，<code>targetSdk=36</code>）</td></tr>
+        <tr><th>遊戲引擎</th><td>Unity 6（<code>6000.3.x</code>）IL2CPP <code>arm64-v8a</code>；<code>libil2cpp.so</code> 165.5 MB、主資源包 153.0 MB</td></tr>
+        <tr><th>Metadata 規模</th><td><code>global-metadata.dat</code> 未加密（v39，22.16 MB）｜176 組件｜26,438 型別｜194,454 方法｜29,111 字串常數</td></tr>
+        <tr><th>後端與服務</th><td>韓國 BACKND（<code>Backend.dll</code> / <code>BackndChat.dll</code> / <code>Grpc.Core.dll</code>）＋ Firebase（<code>tk-reborn</code>）＋ Airbridge</td></tr>
+        <tr><th>防作弊保護</th><td>CodeStage ACTk（<code>ObscuredInt</code>、<code>SpeedHackDetector</code> 等）＋ Google Play PairIP（<code>libpairipcore.so</code>）</td></tr>
+        <tr><th>廣告與內購</th><td>AppLovin MAX ＋ Unity Ads Mediation ＋ Pangle ＋ Google Mobile Ads ＋ Unity IAP 5.4.2</td></tr>
+      </table>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>《三國志GO》圖文攻略 ｜ 依據本機 v1.0.12 APK 靜態分析與實機截圖製作</p>
+    <p style="margin-top:6px;">本頁為非官方玩家整理資料，遊戲數值與活動排程請以官方伺服器實際內容為準。</p>
+  </footer>
+
+  <script>
+    const KEY = "tkr_go_guide_checks_v1";
+    const boxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+    function load() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+        boxes.forEach(b => {
+          b.checked = Boolean(saved[b.dataset.k]);
+          b.closest(".check-item").classList.toggle("done", b.checked);
+        });
+      } catch (e) {}
+    }
+    function save() {
+      const state = {};
+      boxes.forEach(b => {
+        state[b.dataset.k] = b.checked;
+        b.closest(".check-item").classList.toggle("done", b.checked);
+      });
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    boxes.forEach(b => b.addEventListener("change", save));
+    document.getElementById("resetChecks").addEventListener("click", () => {
+      boxes.forEach(b => { b.checked = false; });
+      save();
+    });
+    load();
+  </script>
+</body>
+</html>
